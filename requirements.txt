@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+scikit-learn
+joblib
+numpy
+onnxruntime
+playwright==1.49.0
+python-multipart
+tokenizers
+huggingface_hub
+pypdf

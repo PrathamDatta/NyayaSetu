@@ -1,0 +1,213 @@
+{
+ "train_examples": 10040,
+ "test_examples": 384,
+ "n_classes": 32,
+ "hybrid_weight_encoder": 0.7,
+ "tfidf_only": {
+  "top1": 0.711,
+  "top3": 0.891,
+  "by_language": {
+   "en": {
+    "top1": 0.729,
+    "top3": 0.87
+   },
+   "hi": {
+    "top1": 0.646,
+    "top3": 0.896
+   },
+   "kn": {
+    "top1": 0.74,
+    "top3": 0.927
+   }
+  }
+ },
+ "encoder_only": {
+  "top1": 0.789,
+  "top3": 0.984,
+  "by_language": {
+   "en": {
+    "top1": 0.771,
+    "top3": 0.995
+   },
+   "hi": {
+    "top1": 0.802,
+    "top3": 0.99
+   },
+   "kn": {
+    "top1": 0.812,
+    "top3": 0.958
+   }
+  }
+ },
+ "hybrid": {
+  "top1": 0.826,
+  "top3": 0.977,
+  "by_language": {
+   "en": {
+    "top1": 0.802,
+    "top3": 0.979
+   },
+   "hi": {
+    "top1": 0.844,
+    "top3": 0.979
+   },
+   "kn": {
+    "top1": 0.854,
+    "top3": 0.969
+   }
+  }
+ },
+ "note": "Test = hand-written phrases never used for training. Training data is synthetic (template + noise).",
+ "sample_errors": [
+  {
+   "true": "burglary",
+   "pred": "missing_person",
+   "text": "ನಿನ್ನೆ ಮನೆಗೆ ವಾಪಸ್ ಬಂದಾಗ ಬಾಗಿಲು ಮುರಿದಿತ್ತು, ಬೀರು ತೆರೆದಿತ್ತು ಮತ್ತು ಒಡವೆಗಳು ಇರಲಿಲ್ಲ. ನಾನು ಏನು ಮಾಡಬೇಕು?"
+  },
+  {
+   "true": "robbery",
+   "pred": "intimidation",
+   "text": "A gang waylaid me, threatened to kill me if I shouted, and took everything I had."
+  },
+  {
+   "true": "robbery",
+   "pred": "intimidation",
+   "text": "A gang waylaid me, threatened to kill me if I shouted, and took everything I had."
+  },
+  {
+   "true": "robbery",
+   "pred": "intimidation",
+   "text": "Sir, A gang waylaid me, threatened to kill me if I shouted, and took everything I had. I need to file a case. near Jayanagar."
+  },
+  {
+   "true": "extortion",
+   "pred": "intimidation",
+   "text": "An official keeps asking for hafta from my vendors and threatens to shut my business."
+  },
+  {
+   "true": "extortion",
+   "pred": "intimidation",
+   "text": "An official keeps asking for hafta from my vendors and threatens to shut my business."
+  },
+  {
+   "true": "extortion",
+   "pred": "intimidation",
+   "text": "ಹಫ್ತಾ ಕೊಡಬೇಕೆಂದು ಬೆದರಿಸುತ್ತಿದ್ದಾರೆ, ಇಲ್ಲದಿದ್ದರೆ ನನ್ನ ಗಾಡಿ ಸುಡುತ್ತೇವೆ ಎನ್ನುತ್ತಾರೆ. (Marathahalli ಬಳಿ)"
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "A person on WhatsApp offered part time work with high pay, took a deposit and blocked me."
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "A person on WhatsApp offered part time work with high pay, took a deposit and blocked me."
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "Yesterday a person on WahtsApp offered part time work with high pay, took a deposit and blocked me. I am very scared."
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "व्हाट्सऐप पर पार्ट टाइम जॉब के नाम पर पैसे जमा करवाकर मुझे ब्लॉक कर दिया।"
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "व्हाट्सऐप पर पार्ट टाइम जॉब के नाम पर पैसे जमा करवाकर मुझे ब्लॉक कर दिया।"
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "व्हाट्सऐप पर पार्ट टाइम जॉब के नाम पर पैसे जमा करवाकर मुझे ब्लॉक कर दिया। (Malleshwaram के पास)"
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸದ ಹೆಸರಿನಲ್ಲಿ ಠೇವಣಿ ಪಡೆದು ನನ್ನನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿದರು."
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸದ ಹೆಸರಿನಲ್ಲಿ ಠೇವಣಿ ಪಡೆದು ನನ್ನನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿದರು."
+  },
+  {
+   "true": "cyber_fraud",
+   "pred": "online_harassment",
+   "text": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸದ ಹೆಸರಿನಲ್ಲಿ ಠೇವಣಿ ಪಡೆದು ನನ್ನನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿದರು."
+  },
+  {
+   "true": "breach_of_trust",
+   "pred": "cheating",
+   "text": "The driver I trusted with the delivery payment never handed over the amount."
+  },
+  {
+   "true": "breach_of_trust",
+   "pred": "cheating",
+   "text": "The driver I trusted with the delivery payment never handed over the amount."
+  },
+  {
+   "true": "breach_of_trust",
+   "pred": "cyber_fraud",
+   "text": "today morning the driver i trusted with the delivery payment never handed over the amount. kindly guide me."
+  },
+  {
+   "true": "forgery",
+   "pred": "murder",
+   "text": "पिता की मौत के बाद नकली अंगूठे के निशान वाली जाली वसीयत बनाई गई। कृपया मदद करें।"
+  },
+  {
+   "true": "mischief",
+   "pred": "burglary",
+   "text": "The tenant destroyed the fittings of my house deliberately when leaving."
+  },
+  {
+   "true": "mischief",
+   "pred": "burglary",
+   "text": "The tenant destroyed the fittings of my house deliberately when leaving."
+  },
+  {
+   "true": "criminal_trespass",
+   "pred": "mischief",
+   "text": "A group trespassed into my plot, put up a fence and says it is theirs."
+  },
+  {
+   "true": "criminal_trespass",
+   "pred": "mischief",
+   "text": "A group trespassed into my plot, put up a fence and says it is theirs."
+  },
+  {
+   "true": "criminal_trespass",
+   "pred": "mischief",
+   "text": "A group trespassed into my plot, put up a fence and says it is theirs. I am very scared."
+  },
+  {
+   "true": "hurt",
+   "pred": "murder",
+   "text": "मकान मालिक ने ज़ोर से थप्पड़ मारा, कान में दर्द है।"
+  },
+  {
+   "true": "hurt",
+   "pred": "murder",
+   "text": "मकान मालिक ने ज़ोर से थप्पड़ मारा, कान में दर्द है।"
+  },
+  {
+   "true": "hurt",
+   "pred": "murder",
+   "text": "मकान मालिक ने ज़ोर से थप्पड़ मारा, कान में दर्द है। कल की बात है।"
+  },
+  {
+   "true": "grievous_hurt",
+   "pred": "snatching",
+   "text": "लाठी से पिटाई के बाद एक आंख की रोशनी चली गई।"
+  },
+  {
+   "true": "grievous_hurt",
+   "pred": "snatching",
+   "text": "लाठी से पिटाई के बाद एक आंख की रोशनी चली गई।"
+  }
+ ]
+}
