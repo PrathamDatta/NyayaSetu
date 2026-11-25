@@ -32,7 +32,7 @@ def have(mod): return importlib.util.find_spec(mod) is not None
 
 def ensure_python_deps():
     need = {"fastapi": "fastapi", "uvicorn": "uvicorn", "sklearn": "scikit-learn", "joblib": "joblib", "numpy": "numpy",
-            "onnxruntime": "onnxruntime", "tokenizers": "tokenizers", "huggingface_hub": "huggingface_hub",
+            "onnxruntime": "onnxruntime", "sentencepiece": "sentencepiece", "huggingface_hub": "huggingface_hub",
             "playwright": "playwright", "pypdf": "pypdf"}
     missing = [pkg for mod, pkg in need.items() if not have(mod)]
     if missing:
@@ -42,13 +42,13 @@ def ensure_python_deps():
 
 def ensure_encoder():
     d = APP / "encoder"
-    if (d / "model_quantized.onnx").exists() and (d / "tokenizer.json").exists():
+    if (d / "model_quantized.onnx").exists() and (d / "sentencepiece.bpe.model").exists():
         return
     say("Downloading the multilingual language model (~120 MB, first run only)...")
     from huggingface_hub import hf_hub_download
     import shutil
     d.mkdir(exist_ok=True)
-    for f in ("onnx/model_quantized.onnx", "tokenizer.json"):
+    for f in ("onnx/model_quantized.onnx", "sentencepiece.bpe.model"):
         shutil.copy(hf_hub_download("Xenova/multilingual-e5-small", f), d / f.split("/")[-1])
 
 

@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 app/encoder/*.onnx
 app/encoder/tokenizer.json
+app/encoder/sentencepiece.bpe.model

@@ -8,7 +8,7 @@ adaptive questions and generates a 2-page PDF: complaint letter to the SHO + FIR
     Double-click start.bat (Windows) / start.command (Mac) / run: python3 start.py  - installs everything and opens the app
     cd app
     python3 -c "from huggingface_hub import hf_hub_download as d; import shutil,os; os.makedirs('encoder',exist_ok=True); \
-      [shutil.copy(d('Xenova/multilingual-e5-small',f), 'encoder/'+f.split('/')[-1]) for f in ['onnx/model_quantized.onnx','tokenizer.json']]"
+      [shutil.copy(d('Xenova/multilingual-e5-small',f), 'encoder/'+f.split('/')[-1]) for f in ['onnx/model_quantized.onnx','sentencepiece.bpe.model']]"
     python3 train.py                           # builds data/, model.joblib, metrics.json (a few minutes)
     cd .. && ./run.sh                          # http://localhost:8000
 

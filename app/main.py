@@ -132,6 +132,11 @@ def meta():
     return dict(offences=[dict(id=k, name=v["name"]) for k, v in K.OFFENCES.items()], metrics=METRICS, helplines=K.HELPLINES)
 
 
+# Keep Chromium small: one process, no GPU/extensions/shared-memory file. The host may only have 512 MB.
+LEAN_CHROMIUM = ["--single-process", "--no-zygote", "--disable-gpu", "--disable-dev-shm-usage", "--disable-extensions",
+                 "--disable-background-networking", "--mute-audio", "--js-flags=--max-old-space-size=96"]
+
+
 def render_pdf(html_path: Path, pdf_path: Path):
     """HTML -> A4 PDF with headless Chromium (bundled, or the machine's Chrome / Edge)."""
     from playwright.sync_api import sync_playwright
@@ -139,7 +144,7 @@ def render_pdf(html_path: Path, pdf_path: Path):
         browser, errs = None, []
         for kw in ({}, {"channel": "chrome"}, {"channel": "msedge"}, {"executable_path": "/opt/pw-browsers/chromium"}):
             try:
-                browser = pw.chromium.launch(**kw); break
+                browser = pw.chromium.launch(args=LEAN_CHROMIUM, **kw); break
             except Exception as ex:
                 errs.append(str(ex)[:120])
         if browser is None:
