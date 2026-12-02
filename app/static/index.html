@@ -137,9 +137,6 @@ textarea:focus,input:focus,select:focus{outline:0;border-color:var(--brz);box-sh
 textarea::placeholder{color:#9b917f}
 textarea{resize:vertical;min-height:128px}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.mic{background:transparent;color:var(--brz-d);border:1px solid var(--brz);border-radius:3px;padding:12px 18px;cursor:pointer;font:500 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:9px;align-items:center;transition:.25s}
-.mic:hover{background:var(--brz-soft)}
-.mic.rec{background:#f8e3e0;border-color:var(--bad);color:var(--bad);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(181,82,74,.14)}}
 .help{font-size:13.5px;color:var(--mute)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -823,8 +820,6 @@ pre.orig{white-space:pre-wrap;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monosp
       <textarea id="story" rows="5"></textarea>
       <div class="row">
         <button class="btn" id="go"><span data-t="analyze"></span></button>
-        <button class="mic" id="mic" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak"></span></button>
-        <span class="help" id="micmsg"></span>
       </div>
       <div class="row" style="margin-top:20px"><span class="help" data-t="try"></span></div>
       <div class="chips" id="examples" style="margin-top:6px"></div>
@@ -909,12 +904,12 @@ const T = {
   demotag:"Live NLP pipeline", hero_h:"Tell your story.|We'll name the *law.*", hero_sub:"Describe what happened in plain words. Get the legal term, the law section and a police-ready complaint - in English, हिन्दी or ಕನ್ನಡ.",
   st_off:"Offence types", st_lang:"Languages", st_acc:"Top-3 accuracy", about:"About the model", learn:"Learn more",
   f1t:"32 offence types", f1d:"From theft and snatching to cyber fraud and cruelty, each mapped to its BNS 2023 section and the old IPC number.",
-  f2t:"Three languages", f2d:"Write or speak in English, हिन्दी or ಕನ್ನಡ. No legal vocabulary needed, and nothing is stored on the server.",
+  f2t:"Three languages", f2d:"Write in English, हिन्दी or ಕನ್ನಡ. No legal vocabulary needed, and nothing is stored on the server.",
   f3t:"Police-ready complaint", f3d:"About 21 smart questions fill a complaint letter and an FIR information sheet that you can print and sign.", helph:"Helplines you can call now", offh:"The 32 categories",
   steps:["Your story","In law","Questions","Document"],
   h_story:"What happened?", lead_story:"Write it in your own words. You don't need to know any legal terms.",
   phs:["Yesterday evening in the BMTC bus near Majestic someone took my bag with my phone inside...","Two men on a bike snatched my gold chain near Jayanagar...","He slapped me during a parking argument and I have bruises...","I got a call from the bank, shared the OTP and lost 40,000 rupees..."],
-  analyze:"Find the legal category", speak:"Speak", try:"Try an example:",
+  analyze:"Find the legal category", try:"Try an example:",
   scan:["Tokenizing your words","Encoding meaning (multilingual)","Matching 32 offence types","Mapping BNS sections"],
   you_said:"You said", in_law:"In law it is", match:"match",
   low:"I'm not very sure about this one - please check the other possibilities below, or pick the closest one yourself.",
@@ -943,12 +938,12 @@ const T = {
   demotag:"लाइव NLP पाइपलाइन", hero_h:"अपनी कहानी बताइए।|कानून का *नाम* हम बताएँगे।", hero_sub:"सरल शब्दों में बताइए क्या हुआ। कानूनी शब्द, धारा और पुलिस के लिए तैयार शिकायत पाइए - English, हिन्दी या ಕನ್ನಡ में।",
   st_off:"अपराध प्रकार", st_lang:"भाषाएँ", st_acc:"टॉप-3 सटीकता", about:"मॉडल के बारे में", learn:"और जानें",
   f1t:"32 अपराध प्रकार", f1d:"चोरी और झपटमारी से साइबर ठगी और क्रूरता तक, हर एक BNS 2023 की धारा और पुरानी IPC संख्या से जुड़ा।",
-  f2t:"तीन भाषाएँ", f2d:"English, हिन्दी या ಕನ್ನಡ में लिखें या बोलें। कानूनी शब्द ज़रूरी नहीं, और सर्वर पर कुछ सहेजा नहीं जाता।",
+  f2t:"तीन भाषाएँ", f2d:"English, हिन्दी या ಕನ್ನಡ में लिखें। कानूनी शब्द ज़रूरी नहीं, और सर्वर पर कुछ सहेजा नहीं जाता।",
   f3t:"पुलिस-योग्य शिकायत", f3d:"लगभग 21 स्मार्ट सवाल शिकायत पत्र और FIR सूचना पत्र भरते हैं, जिन्हें आप प्रिंट कर हस्ताक्षर कर सकते हैं।", helph:"अभी कॉल करने योग्य हेल्पलाइन", offh:"32 श्रेणियाँ",
   steps:["आपकी कहानी","कानून में","सवाल","दस्तावेज़"],
   h_story:"क्या हुआ?", lead_story:"अपने शब्दों में लिखिए। कानूनी शब्द जानना ज़रूरी नहीं।",
   phs:["कल शाम मजेस्टिक के पास बस में किसी ने मेरा बैग चुरा लिया, जिसमें फोन था...","जयनगर में बाइक पर आए दो लोगों ने मेरी सोने की चेन छीन ली...","पार्किंग के झगड़े में उसने मुझे थप्पड़ मारा, चोट के निशान हैं...","बैंक के नाम से फोन आया, ओटीपी देने के बाद 40,000 कट गए..."],
-  analyze:"कानूनी श्रेणी पता करें", speak:"बोलकर लिखें", try:"उदाहरण आज़माएँ:",
+  analyze:"कानूनी श्रेणी पता करें", try:"उदाहरण आज़माएँ:",
   scan:["आपके शब्द अलग किए जा रहे हैं","अर्थ समझा जा रहा है (बहुभाषी)","32 अपराध प्रकारों से मिलान","BNS धाराएँ जाँची जा रही हैं"],
   you_said:"आपने कहा", in_law:"कानून में यह है", match:"मिलान",
   low:"मुझे इस पर पूरा भरोसा नहीं है - कृपया नीचे दूसरे विकल्प देखें या सबसे नज़दीकी खुद चुनें।",
@@ -977,12 +972,12 @@ const T = {
   demotag:"ಲೈವ್ NLP ಪೈಪ್‌ಲೈನ್", hero_h:"ನಿಮ್ಮ ಕಥೆ ಹೇಳಿ.|ಕಾನೂನಿನ *ಹೆಸರು* ನಾವು ಹೇಳುತ್ತೇವೆ.", hero_sub:"ಸರಳ ಪದಗಳಲ್ಲಿ ಏನಾಯಿತು ಹೇಳಿ. ಕಾನೂನು ಪದ, ಸೆಕ್ಷನ್ ಮತ್ತು ಪೊಲೀಸರಿಗೆ ಸಿದ್ಧ ದೂರು ಪಡೆಯಿರಿ - English, हिन्दी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ.",
   st_off:"ಅಪರಾಧ ವಿಧಗಳು", st_lang:"ಭಾಷೆಗಳು", st_acc:"ಟಾಪ್-3 ನಿಖರತೆ", about:"ಮಾದರಿಯ ಬಗ್ಗೆ", learn:"ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
   f1t:"32 ಅಪರಾಧ ವಿಧಗಳು", f1d:"ಕಳ್ಳತನ ಮತ್ತು ಕಿತ್ತುಕೊಳ್ಳುವಿಕೆಯಿಂದ ಸೈಬರ್ ವಂಚನೆ ಮತ್ತು ಕ್ರೌರ್ಯದವರೆಗೆ, ಪ್ರತಿಯೊಂದೂ BNS 2023 ಸೆಕ್ಷನ್ ಮತ್ತು ಹಳೆಯ IPC ಸಂಖ್ಯೆಗೆ ಜೋಡಿಸಲಾಗಿದೆ.",
-  f2t:"ಮೂರು ಭಾಷೆಗಳು", f2d:"English, हिन्दी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಿರಿ ಅಥವಾ ಮಾತನಾಡಿ. ಕಾನೂನು ಪದಗಳು ಬೇಕಿಲ್ಲ, ಸರ್ವರ್‌ನಲ್ಲಿ ಏನೂ ಉಳಿಯುವುದಿಲ್ಲ.",
+  f2t:"ಮೂರು ಭಾಷೆಗಳು", f2d:"English, हिन्दी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಿರಿ. ಕಾನೂನು ಪದಗಳು ಬೇಕಿಲ್ಲ, ಸರ್ವರ್‌ನಲ್ಲಿ ಏನೂ ಉಳಿಯುವುದಿಲ್ಲ.",
   f3t:"ಪೊಲೀಸ್‌ಗೆ ಸಿದ್ಧ ದೂರು", f3d:"ಸುಮಾರು 21 ಸ್ಮಾರ್ಟ್ ಪ್ರಶ್ನೆಗಳು ದೂರು ಪತ್ರ ಮತ್ತು ಎಫ್‌ಐಆರ್ ಮಾಹಿತಿ ಹಾಳೆಯನ್ನು ತುಂಬುತ್ತವೆ, ಮುದ್ರಿಸಿ ಸಹಿ ಮಾಡಬಹುದು.", helph:"ಈಗಲೇ ಕರೆ ಮಾಡಬಹುದಾದ ಸಹಾಯವಾಣಿಗಳು", offh:"32 ವರ್ಗಗಳು",
   steps:["ನಿಮ್ಮ ಕಥೆ","ಕಾನೂನಿನಲ್ಲಿ","ಪ್ರಶ್ನೆಗಳು","ದಾಖಲೆ"],
   h_story:"ಏನಾಯಿತು?", lead_story:"ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಬರೆಯಿರಿ. ಕಾನೂನು ಪದಗಳು ತಿಳಿದಿರಬೇಕಿಲ್ಲ.",
   phs:["ನಿನ್ನೆ ಸಂಜೆ ಮೆಜೆಸ್ಟಿಕ್ ಬಳಿ ಬಸ್‌ನಲ್ಲಿ ಯಾರೋ ನನ್ನ ಫೋನ್ ಇದ್ದ ಬ್ಯಾಗ್ ಕದ್ದರು...","ಜಯನಗರದ ಬಳಿ ಬೈಕ್‌ನಲ್ಲಿ ಬಂದ ಇಬ್ಬರು ನನ್ನ ಚಿನ್ನದ ಸರ ಕಿತ್ತುಕೊಂಡರು...","ಪಾರ್ಕಿಂಗ್ ಜಗಳದಲ್ಲಿ ಅವನು ನನಗೆ ಕಪಾಳಕ್ಕೆ ಹೊಡೆದ, ಬಾಸು ಇದೆ...","ಬ್ಯಾಂಕ್ ಹೆಸರಿನಲ್ಲಿ ಕರೆ ಬಂದು ಒಟಿಪಿ ಕೊಟ್ಟ ನಂತರ 40,000 ಹೋಯಿತು..."],
-  analyze:"ಕಾನೂನು ವರ್ಗ ಕಂಡುಹಿಡಿಯಿರಿ", speak:"ಮಾತನಾಡಿ", try:"ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ:",
+  analyze:"ಕಾನೂನು ವರ್ಗ ಕಂಡುಹಿಡಿಯಿರಿ", try:"ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ:",
   scan:["ನಿಮ್ಮ ಪದಗಳನ್ನು ವಿಭಜಿಸಲಾಗುತ್ತಿದೆ","ಅರ್ಥ ಅರಿಯಲಾಗುತ್ತಿದೆ (ಬಹುಭಾಷಾ)","32 ಅಪರಾಧ ವಿಧಗಳೊಂದಿಗೆ ಹೋಲಿಕೆ","BNS ಸೆಕ್ಷನ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ"],
   you_said:"ನೀವು ಹೇಳಿದ್ದು", in_law:"ಕಾನೂನಿನಲ್ಲಿ ಇದು", match:"ಹೊಂದಾಣಿಕೆ",
   low:"ಇದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತತೆ ಕಡಿಮೆ - ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಇತರ ಆಯ್ಕೆಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಹತ್ತಿರದದನ್ನು ನೀವೇ ಆಯ್ಕೆಮಾಡಿ.",
@@ -1705,20 +1700,6 @@ $('back_d').onclick = ()=>{ S.step=3; renderSteps(); $('s3').scrollIntoView({beh
 $('to_doc').onclick = preview;
 $('pdf').onclick = pdf;
 
-(function(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ $('mic').classList.add('hide'); return; }
-  let rec = null;
-  $('mic').onclick = ()=>{
-    if(rec){ rec.stop(); return; }
-    rec = new SR(); rec.lang = {en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[S.lang]; rec.interimResults = true; rec.continuous = true;
-    const base = $('story').value ? $('story').value + ' ' : '';
-    rec.onresult = ev => { let s=''; for(const r of ev.results) s += r[0].transcript; $('story').value = base + s; };
-    rec.onend = ()=>{ rec=null; $('mic').classList.remove('rec'); $('micmsg').textContent=''; };
-    rec.onerror = ev => { $('micmsg').textContent = ev.error; };
-    rec.start(); $('mic').classList.add('rec'); $('micmsg').textContent = '...';
-  };
-})();
 
 function offencesDialog(){
   $('dlgbody').innerHTML = `<h2>${esc(t('offh'))}</h2><div class="chips">${S.meta.offences.map(o=>`<a class="chip" href="#/offence/${o.id}" onclick="document.getElementById('dlg').close()">${esc(o.name[LI()])}</a>`).join('')}</div>`;
